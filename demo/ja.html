@@ -54,9 +54,9 @@
   <div class="stage">
   <header class="poster">
     <h1><span>Sentiment</span> <span>Sans JP</span></h1>
-    <p class="lede"><strong>文字を描きながら感情分析をするフォント</strong>の日本語版です(試作)。うれしい言葉は緑、つらい言葉は赤になり、色が前後の文字へにじみます。色を決めているのはフォントだけで、JavaScript は使いません。</p>
+    <p class="lede"><strong>文字を描きながら感情分析をするフォント</strong>の日本語版(試作)。よい言葉は緑、悪い言葉は赤。JavaScript は使いません。</p>
     <p class="links"><a class="button main" href="#start">使い方</a> <a class="button" href="./" lang="en">English</a> <a class="button" href="https://github.com/KazumaTakata/sentiment-sans">GitHub</a></p>
-    <p class="notice other">いまは <strong>Safari 専用</strong>です。Chrome・Edge・Firefox は漢字とひらがなを別々に組むので、「楽しくない」のような語をフォントが見つけられません。このページでは、Safari での見え方を画像で載せています。</p>
+    <p class="notice other">いまは <strong>Safari 専用</strong>です。ほかのブラウザは漢字とひらがなを別々に組むため、色が欠けます。</p>
   </header>
 
   <section class="try" aria-label="試す">
@@ -71,9 +71,9 @@
         </div>
       </fieldset>
     </div>
-    <div class="other shot"><p class="caption">Safari での見え方(画像)</p>
+    <div class="other shot"><p class="caption">Safari(画像)</p>
       <picture id="picture"><source srcset="ja/speech-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/speech-light.png" alt=""></picture></div>
-    <p class="caption other">このブラウザでの見え方(書き換えられます)</p>
+    <p class="caption other">このブラウザ</p>
     <textarea class="sentiment" spellcheck="false" aria-label="試す文">妹から恋人ができたと聞いたとき、正直に言うと不安でした。前の恋人は嘘つきで、妹は何度も泣いていました。だから今度も嫌いになるつもりでした。
 
 失敗でした。彼は優しくて、誠実で、とても面白い人です。料理は下手で、歌はもっとひどい。それでも父が倒れた夜、嵐の中を迎えに来てくれました。文句は一度も言いませんでした。
@@ -105,11 +105,11 @@
 }
 .sentiment-jp { font-family: "Sentiment Sans JP", sans-serif; }
 @media (prefers-color-scheme: dark) { .sentiment-jp { font-palette: dark; } }</code></pre><button type="button" class="button" hidden>コピー</button></div>
-          <p>約 1.1 MB です。ひらがな・カタカナ・常用漢字など、約 3,300 字が入っています。太さは Regular だけです。</p></li>
-        <li><h3>日本語の文にクラスを付ける</h3>
+          <p>約 1.1 MB、約 3,300 字。太さは Regular だけです。</p></li>
+        <li><h3>クラスを付ける</h3>
           <div class="code"><pre><code>&lt;p class="sentiment-jp">料理は美味しくて、最高でした。&lt;/p></code></pre><button type="button" class="button" hidden>コピー</button></div></li>
         <li><h3>判定を選ぶ</h3>
-          <p>何もしなければ辞書で判定します。ニューラルネットにするには <code>font-feature-settings: "calt" 0, "ss01" 1</code> を足します。</p></li>
+          <p>既定は辞書です。ニューラルネットは <code>font-feature-settings: "calt" 0, "ss01" 1</code> で使えます。</p></li>
       </ol>
     </div>
   </section>
@@ -133,8 +133,8 @@
   <section class="part" aria-labelledby="engines">
     <h2 id="engines">辞書とニューラルネット</h2>
     <div class="body">
-      <p>辞書は、載っている語だけに色を付けます。ニューラルネットは文を両方向に読むので、辞書にない言い方も前後から拾います。そのかわり、余分な色も増えます。</p>
-      <h3>ニューラルネットのほうが自然な文</h3>
+      <p>ニューラルネットは、辞書にない言い方も前後から拾います。そのかわり、余分な色も増えます。</p>
+      <h3>ニューラルネットが得意な文</h3>
       <div class="versus safari" data-shot="versus-neural">
         <b><code>"calt"</code> 辞書</b><b><code>"ss01"</code> ニューラルネット</b>
         <p class="sentiment lexicon">内容が軽い。</p><p class="sentiment neural">内容が軽い。</p>
@@ -143,20 +143,20 @@
         <p class="sentiment lexicon">景気は明るくないとの見方。</p><p class="sentiment neural">景気は明るくないとの見方。</p>
       </div>
       <picture class="other"><source srcset="ja/versus-neural-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/versus-neural-light.png" alt="内容が軽い。 スープがぬるい。 アプリが頻繁に落ちる。 景気は明るくないとの見方。" loading="lazy"></picture>
-      <h3>辞書のほうが自然な文</h3>
+      <h3>辞書が得意な文</h3>
       <div class="versus safari" data-shot="versus-lexicon">
         <b><code>"calt"</code> 辞書</b><b><code>"ss01"</code> ニューラルネット</b>
         <p class="sentiment lexicon">嬉しくて眠れない。</p><p class="sentiment neural">嬉しくて眠れない。</p>
         <p class="sentiment lexicon">コンビニが建つらしい。</p><p class="sentiment neural">コンビニが建つらしい。</p>
       </div>
       <picture class="other"><source srcset="ja/versus-lexicon-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/versus-lexicon-light.png" alt="嬉しくて眠れない。 コンビニが建つらしい。" loading="lazy"></picture>
-      <p class="caption">学習に使っていない文の、印を付けた 201 語で比べると、見落としは辞書 30 語・ニューラルネット 17 語、余分な色は 13 か所・27 か所でした。全体の正しさ(F1)は 0.87 と 0.85 で、ほぼ同じです。</p>
+      <p class="caption">学習に使っていない文の 201 語で、見落としは 30 語と 17 語、余分な色は 13 か所と 27 か所(辞書、ニューラルネットの順)。</p>
     </div>
   </section>
 
   <footer>
-    <p>試作なので、間違いもあります。皮肉や長い文脈は読めません。色は見た目だけで、コピー・検索・読み上げには元の文字が使われます。</p>
-    <p><a href="https://fonts.google.com/noto/specimen/Noto+Sans+JP">Noto Sans JP</a>(SIL OFL 1.1)を改変しています。感情の辞書と学習用の文は Claude が書きました。</p>
+    <p>皮肉や長い文脈は読めません。コピーや読み上げでは、普通の文字として扱われます。</p>
+    <p><a href="https://fonts.google.com/noto/specimen/Noto+Sans+JP">Noto Sans JP</a>(SIL OFL 1.1)の改変版。辞書と学習用の文は Claude が書きました。</p>
   </footer>
 </main>
 <script>

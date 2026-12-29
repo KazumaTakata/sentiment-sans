@@ -47,9 +47,9 @@
   <div class="stage">
   <header class="poster">
     <h1><span>Sentiment</span> <span>Sans</span></h1>
-    <p class="lede">A font that <strong>runs sentiment analysis while it draws your text</strong>. Words light up green or red by how they feel, and the colour glows into the letters around them. No JavaScript in it: just a font file.</p>
+    <p class="lede">A font that <strong>runs sentiment analysis while it draws your text</strong>. Good words turn green, bad words red. No JavaScript.</p>
     <p class="links"><a class="button main" href="#start">Getting started</a> <a class="button" href="ja.html" lang="ja">日本語版</a> <a class="button" href="https://github.com/KazumaTakata/sentiment-sans">GitHub</a></p>
-    <p class="notice">This browser can’t draw COLRv1 gradients (Safari, for now), so it gets a COLRv0 copy of the font: the glow steps from letter to letter instead of fading smoothly. Open the page in Chrome, Edge or Firefox for the gradients.</p>
+    <p class="notice">In Safari the colour changes letter by letter. Chrome, Edge and Firefox draw gradients.</p>
   </header>
 
   <section class="try" id="try" aria-label="Try it">
@@ -67,22 +67,22 @@
         </div>
       </fieldset>
     </div>
-    <template id="sample-toast" data-source="Written for this page.">When my sister told me she was in love, I was worried. Her last boyfriend was a liar and a coward, and he broke her heart. I was ready to hate this one too.
+    <template id="sample-toast" data-source="">When my sister told me she was in love, I was worried. Her last boyfriend was a liar and a coward, and he broke her heart. I was ready to hate this one too.
 
 I failed. Daniel is gentle, patient and hilarious. He is also a terrible dancer, a dreadful singer and the worst cook I have ever met. When our father was sick, he drove all night through an ugly storm, and he never complained.
 
 So here is my wish for you both. You will have boring days and painful ones. You will argue about nothing. Be kind anyway. Be brave, be silly, forgive quickly, and enjoy every wonderful minute. We are so proud of you. Congratulations!</template>
-    <template id="sample-final" data-source="Written for this page.">Ninety minutes of pain. We were slow, we were careless, and at half time we were losing by two. The crowd was angry. My brother was miserable. An ugly foul, a stupid mistake, a terrible miss from three yards out.
+    <template id="sample-final" data-source="">Ninety minutes of pain. We were slow, we were careless, and at half time we were losing by two. The crowd was angry. My brother was miserable. An ugly foul, a stupid mistake, a terrible miss from three yards out.
 
 And then, hope. A brilliant pass, a beautiful goal, and suddenly the whole stadium was singing. We scored again. Strangers hugged me. I was laughing and I was crying, and nobody was bored now.
 
 In the last minute she hit it from thirty yards. Perfect. Glorious. The best goal I have ever seen. We won, we actually won, and I have never been so happy to lose my voice.</template>
-    <template id="sample-hotel" data-source="Written for this page.">The lobby was gorgeous, and that was the last nice thing that happened on Friday. Our room was filthy. The shower was broken, the bed was awful, and a horrible smell came up from the drain. I was tired, hungry and furious.
+    <template id="sample-hotel" data-source="">The lobby was gorgeous, and that was the last nice thing that happened on Friday. Our room was filthy. The shower was broken, the bed was awful, and a horrible smell came up from the drain. I was tired, hungry and furious.
 
 Then we met Rosa. She apologized, found us a lovely room with a stunning view, and brought a delicious soup at midnight. It was not a bad room. It was perfect. The breakfast was terribly good, the coffee was excellent, and the garden was peaceful.
 
 So, a disaster and a delight. The building is ugly and the lift is scary, but the staff are kind, honest and funny. I hated the first hour. I loved the rest.</template>
-    <template id="sample-letter" data-source="Written for this page.">I was so afraid of that first winter. The house was cold and empty, and I missed you terribly. I cried in the kitchen, I hated the silence, and every kind word felt like a lie. I was angry at the doctors, angry at the rain, ashamed of how bitter I had become.
+    <template id="sample-letter" data-source="">I was so afraid of that first winter. The house was cold and empty, and I missed you terribly. I cried in the kitchen, I hated the silence, and every kind word felt like a lie. I was angry at the doctors, angry at the rain, ashamed of how bitter I had become.
 
 Then, slowly, something beautiful happened. A neighbour brought warm bread. Your sister called, and we laughed until it hurt. In April the garden came back, brave and bright, and I found myself smiling at the first ridiculous tulip.
 
@@ -95,7 +95,7 @@ I still have awful days. I still miss you. But I am not broken, and I am not alo
 I failed. Daniel is gentle, patient and hilarious. He is also a terrible dancer, a dreadful singer and the worst cook I have ever met. When our father was sick, he drove all night through an ugly storm, and he never complained.
 
 So here is my wish for you both. You will have boring days and painful ones. You will argue about nothing. Be kind anyway. Be brave, be silly, forgive quickly, and enjoy every wonderful minute. We are so proud of you. Congratulations!</textarea>
-    <p class="source"><span id="source">Written for this page.</span> Type over it with your own words.</p>
+    <p class="source"><span id="source"></span> Type your own.</p>
     <div class="controls settings">
       <fieldset aria-labelledby="l-engine">
         <span class="label" id="l-engine">Engine</span>
@@ -145,12 +145,12 @@ So here is my wish for you both. You will have boring days and painful ones. You
       <ol class="steps">
         <li><h3>Add the font to your page</h3>
           <div class="code"><pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KazumaTakata/sentiment-sans@v0.1.0/build/sentiment-sans.css"></code></pre><button type="button" class="button" hidden>Copy</button></div>
-          <p>Or <a href="https://github.com/KazumaTakata/sentiment-sans/releases/latest">download the zip</a> and put <code>sentiment-sans.css</code> and the <code>.woff2</code> files in one folder of your site.</p></li>
-        <li><h3>Put the class on some English text</h3>
+          <p>Or <a href="https://github.com/KazumaTakata/sentiment-sans/releases/latest">download the zip</a>.</p></li>
+        <li><h3>Add the class</h3>
           <div class="code"><pre><code>&lt;p class="sentiment-sans">I don't hate it. This is wonderful!&lt;/p></code></pre><button type="button" class="button" hidden>Copy</button></div>
           <p class="result sentiment">I don't hate it. This is wonderful!</p></li>
         <li><h3>Make it yours</h3>
-          <p>Pick two colours <a href="#try">at the top of this page</a> and copy the CSS into your own, after the font’s. For the lexicon instead of the neural net, use <code>class="sentiment-sans lexicon"</code>. <code>font-weight</code> goes from 400 to 700.</p></li>
+          <p>Colours: <a href="#try">pick them above</a> and copy the CSS. Lexicon: <code>class="sentiment-sans lexicon"</code>. Weights: 400 to 700.</p></li>
       </ol>
     </div>
   </section>
@@ -159,12 +159,12 @@ So here is my wish for you both. You will have boring days and painful ones. You
     <h2 id="rules">What it understands</h2>
     <div class="body">
     <div class="rules sentiment">
-      <div><p class="sample">good</p><p class="why">A word from the lexicon. The stronger it is, the further it glows</p></div>
-      <div><p class="sample">very good</p><p class="why">Intensifiers add a level</p></div>
-      <div><p class="sample">GOOD</p><p class="why">Capitals add a level</p></div>
-      <div><p class="sample">good!!</p><p class="why">Each <code>!</code> adds a level, up to two</p></div>
-      <div><p class="sample">not good</p><p class="why">Negation flips it and softens it</p></div>
-      <div><p class="sample">isn't bad</p><p class="why">…in both directions</p></div>
+      <div><p class="sample">good</p><p class="why">Stronger words glow further</p></div>
+      <div><p class="sample">very good</p><p class="why">Intensifiers add to it</p></div>
+      <div><p class="sample">GOOD</p><p class="why">So do capitals</p></div>
+      <div><p class="sample">good!!</p><p class="why">And <code>!</code></p></div>
+      <div><p class="sample">not good</p><p class="why">Negation flips it</p></div>
+      <div><p class="sample">isn't bad</p><p class="why">Both ways</p></div>
     </div>
     </div>
   </section>
@@ -185,7 +185,7 @@ So here is my wish for you both. You will have boring days and painful ones. You
   <section class="part" aria-labelledby="engines">
     <h2 id="engines">Lexicon or neural net</h2>
     <div class="body">
-    <p>The same font file holds two ways to judge a word. The lexicon looks up ratings and applies a few rules. The neural net reads the sentence in both directions, so the same word can change with what comes before <em>and after</em> it. It has learned from reviews of films and products. Switch with one line of CSS.</p>
+    <p>The lexicon looks words up. The neural net also reads the words before and after.</p>
     <div class="versus">
       <b><code>"calt"</code> Lexicon</b><b><code>"ss01"</code> Neural net</b>
       <p class="sentiment lexicon">Pretty good.</p><p class="sentiment neural">Pretty good.</p>
@@ -220,56 +220,19 @@ So here is my wish for you both. You will have boring days and painful ones. You
     </div>
     <div class="legend"><span>negative</span><span>your text colour</span><span>positive</span></div>
     <ol class="how">
-      <li><strong>Lexicon.</strong> 10,869 words and 138 emoticons, rated by Claude or, in <a href="https://github.com/cjhutto/vaderSentiment">VADER</a>, by people, become a green (positive) or red (negative) colour with 8 levels of glow: a level is how many letters it reaches.</li>
-      <li><strong>Rules, not code.</strong> The font’s <code>calt</code> feature holds over 20,000 contextual substitution rules. An empty glyph before each word looks the word up, in any case, and its letters turn into coloured copies.</li>
-      <li><strong>Context.</strong> <code>very</code> / <code>really</code> / <code>so</code>, capitals and <code>!</code> raise a level; <code>not</code> / <code>n’t</code> / <code>never</code> flip and soften, like VADER.</li>
-      <li><strong>The glow.</strong> The shaper reads each glyph after the one before it has been replaced, so the colour can be handed on letter by letter: one level less each step after a word, and right to left (<code>rsub</code>) into the letters before it.</li>
-      <li><strong>Gradients.</strong> Every character has 48 coloured copies (solid, fading down, fading up × 8 levels × 2 signs) drawn with COLRv1 linear gradients, so neighbouring letters meet at the same colour. The palette holds just two colours. Words get them unmixed; the last letters of the glow blend into your CSS <code>color</code>.</li>
+      <li><strong>Lexicon.</strong> 10,869 words, rated by Claude or by people (<a href="https://github.com/cjhutto/vaderSentiment">VADER</a>).</li>
+      <li><strong>Rules.</strong> Over 20,000 glyph substitutions. An empty glyph before each word looks it up, and the letters turn into coloured copies.</li>
+      <li><strong>Fade.</strong> Each letter takes the colour of the one before it, one level weaker.</li>
+      <li><strong>Neural net.</strong> 8 binary neurons read right to left, then 8 more left to right. With 256 states each, the whole network fits in tables of substitutions.</li>
+      <li><strong>Training.</strong> Claude marked 3,300 texts. A large model learned from them and marked 240,000 pieces of reviews for the small network.</li>
+      <li><strong>Accuracy.</strong> On 120 unseen texts marked by two Claudes: F1 0.76, the lexicon 0.70, one Claude against the other 0.93.</li>
     </ol>
-    <h3>The neural net</h3>
-    <ol class="how">
-      <li><strong>A recurrent network that reads twice.</strong> 8 binary neurons read right to left and sum up each word and what follows it. 8 more read left to right and say whether the word is positive, negative or plain, here; one of them remembers a “not”. They learned from 240,000 sentences and fragments of reviews that a large model coloured word by word, after Claude had shown it how on 3,300 texts.</li>
-      <li><strong>Compiled, not simulated.</strong> 8 binary neurons have 256 states, and words fall into 128 learned classes. So the network is exactly two tables of next states, 256 × 128 and 256 × 256, and each entry is a glyph substitution. The states sit on empty glyphs before the words and hand on, first to the left, then to the right.</li>
-      <li><strong>How good is it?</strong> On 120 unseen texts that two Claudes marked, 76% of the words it colours are right, and it finds 77% of the words with a feeling (F1 0.76; the lexicon gets 0.70, and one Claude against the other 0.93).</li>
-    </ol>
-    <p class="facts">6,752 glyphs · about 493 KB per weight as WOFF2 · Gradients in Chrome 98+, Edge 98+, Firefox 107+ · Safari gets a COLRv0 copy with stepped colours.</p>
-    </div>
-  </section>
-
-  <section class="part" aria-labelledby="use">
-    <h2 id="use">Write the CSS yourself</h2>
-    <div class="body">
-<pre><code>@font-face {
-  font-family: "Sentiment Sans";
-  src: url("SentimentSans-Regular.woff2") format("woff2") tech(color-COLRv1),
-       url("SentimentSans-Regular-COLRv0.woff2") format("woff2"); /* Safari */
-}
-@font-palette-values --sentiment-dark {
-  font-family: "Sentiment Sans";
-  base-palette: 1;               /* palette 1 is for dark backgrounds */
-}
-p {
-  font-family: "Sentiment Sans";
-  font-feature-settings: "calt"; /* keeps it on with letter-spacing */
-}
-
-/* Your own two colours: 0 is positive, 1 is negative */
-@font-palette-values --brand {
-  font-family: "Sentiment Sans";
-  override-colors: 0 #0ca678, 1 #d6336c;
-}
-.brand { font-palette: --brand; }
-
-/* The neural net instead of the lexicon */
-.neural { font-feature-settings: "calt" 0, "ss01" 1; }</code></pre>
-    <p class="facts">Safari’s copy of the font has extra palette entries for the end of the glow, so it needs a longer list: pick your colours at the top of this page and copy the CSS, or run <code>src/palette_css.py</code>.</p>
     </div>
   </section>
 
   <footer>
-    <p>If a line breaks between <code>not</code> and the next word, Chrome and Safari can’t see the <code>not</code>: put a no-break space (<code>&amp;nbsp;</code>) between them, as this page does.</p>
-    <p>It reads words, not meaning: sarcasm, slang and context beyond the previous word or two are out of reach. The colours are only drawn: copying, searching and screen readers get the plain text.</p>
-    <p>Made with <a href="https://github.com/vercel/geist-font">Geist</a> (SIL OFL 1.1) and the <a href="https://github.com/cjhutto/vaderSentiment">VADER</a> lexicon (MIT). Inspired by <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight</a>, <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a>, <a href="https://github.com/blakecyze/smart-fonts">Smart Fonts</a> and <a href="https://github.com/alesha-pro/weird-silicon/tree/main/06-shaper-net">ShaperNet</a>, which classifies whole sentences inside a font.</p>
+    <p>It can’t read sarcasm. In Chrome and Safari a <code>not</code> at the end of a line is missed: write <code>not&amp;nbsp;good</code>. Copying and screen readers get plain text.</p>
+    <p>Made with <a href="https://github.com/vercel/geist-font">Geist</a> (OFL) and <a href="https://github.com/cjhutto/vaderSentiment">VADER</a> (MIT). Inspired by <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight</a>, <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a>, <a href="https://github.com/blakecyze/smart-fonts">Smart Fonts</a> and <a href="https://github.com/alesha-pro/weird-silicon/tree/main/06-shaper-net">ShaperNet</a>.</p>
   </footer>
 </main>
 <script>
