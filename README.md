@@ -4,6 +4,9 @@
 
 **[Demo](https://kazumatakata.github.io/sentiment-sans/demo/)** · [Download](https://github.com/KazumaTakata/sentiment-sans/releases/latest) · [日本語](README.ja.md)
 
+> [!NOTE]
+> This is an experimental project. It gets words wrong, and it may change.
+
 ## Getting started
 
 ```html

@@ -4,6 +4,9 @@
 
 **[デモ](https://kazumatakata.github.io/sentiment-sans/demo/)** · [ダウンロード](https://github.com/KazumaTakata/sentiment-sans/releases/latest) · [English](README.md)
 
+> [!NOTE]
+> 実験的なプロジェクトです。判定を間違えることがあり、仕様も変わることがあります。
+
 ## 使い方
 
 ```html
