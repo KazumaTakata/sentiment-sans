@@ -129,7 +129,7 @@ These are 120 texts, so differences of a few points mean little. Claude is on bo
 
 ## Japanese (prototype)
 
-[`ja/`](ja) builds Sentiment Sans JP from Noto Sans JP, with both engines ([demo](https://kazumatakata.github.io/sentiment-sans/demo/ja.html)). It works as designed only in Safari: Chrome and Firefox shape kanji and hiragana separately, so there a rule can't see across them (`楽しくない` stays positive).
+[`ja/`](ja) builds Sentiment Sans JP from Noto Sans JP, with both engines ([demo](https://kazumatakata.github.io/sentiment-sans/demo/ja.html)). For now it works as designed only in Safari: Chrome and Firefox shape kanji and hiragana separately, so there a rule can't see across them (`楽しくない` stays positive).
 
 ## Build
 

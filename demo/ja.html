@@ -1,161 +1,199 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sentiment Sans JP（試作）</title>
-    <style>
-      @font-face {
-        font-family: "Sentiment Sans JP";
-        src:
-          url("../build/SentimentSansJP-Regular.woff2") format("woff2") tech(color-COLRv1),
-          url("../build/SentimentSansJP-Regular-COLRv0.woff2") format("woff2");
-      }
-      :root {
-        color-scheme: light dark;
-        --text: light-dark(#1c1c1a, #ececea);
-        --muted: light-dark(#6b6b66, #9a9a95);
-        --line: light-dark(#e2e2dc, #34342f);
-        --page: light-dark(#fbfbf8, #131312);
-        --field: light-dark(#fff, #1b1b19);
-      }
-      body {
-        margin: 0;
-        background: var(--page);
-        color: var(--text);
-        font: 16px/1.7 "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
-      }
-      main {
-        max-width: 680px;
-        margin: 0 auto;
-        padding: 48px 20px 80px;
-      }
-      .sentiment {
-        font-family: "Sentiment Sans JP", sans-serif;
-        font-palette: light;
-      }
-      @media (prefers-color-scheme: dark) {
-        .sentiment {
-          font-palette: dark;
-        }
-      }
-      body:has(#e-neural:checked) .sentiment:not(.lexicon),
-      .sentiment.neural {
-        font-feature-settings:
-          "calt" 0,
-          "ss01" 1;
-      }
-      fieldset {
-        display: flex;
-        gap: 18px;
-        margin: 0 0 12px;
-        padding: 0;
-        border: 0;
-      }
-      .versus {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 28px;
-        font-size: 20px;
-      }
-      .versus p {
-        margin: 0;
-        padding: 8px 0;
-        border-top: 1px solid var(--line);
-      }
-      .versus h3 {
-        margin: 0 0 8px;
-        font-size: 14px;
-      }
-      h1 {
-        margin: 0 0 8px;
-        font-size: 40px;
-        font-weight: 400;
-        line-height: 1.4;
-      }
-      h2 {
-        margin: 48px 0 12px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-      textarea {
-        box-sizing: border-box;
-        width: 100%;
-        min-height: 190px;
-        padding: 18px 20px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--field);
-        color: inherit;
-        font-size: 24px;
-        line-height: 1.7;
-        resize: vertical;
-      }
-      ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        font-size: 22px;
-      }
-      li {
-        padding: 8px 0;
-        border-top: 1px solid var(--line);
-      }
-      .note {
-        color: var(--muted);
-        font-size: 14px;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1 class="sentiment">楽しい日も、残念な日も。</h1>
-      <p>日本語の文を、感情で色付けするフォントの試作です。色はフォントの中の規則だけで付き、JavaScript は使っていません。</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentiment Sans JP: 文字を描きながら感情分析をするフォント(試作)</title>
+<meta name="description" content="日本語の文を、感情で色付けするフォントの試作です。">
+<style>
+  @font-face { font-family: "Sentiment Sans"; font-weight: 700; src: url("../build/SentimentSans-Bold.woff2?v=cdf6e391") format("woff2") tech(color-COLRv1), url("../build/SentimentSans-Bold-COLRv0.woff2?v=6e14af28") format("woff2"); }
+  @font-face { font-family: "Sentiment Sans JP"; src: url("../build/SentimentSansJP-Regular.woff2?v=4b49f187") format("woff2") tech(color-COLRv1), url("../build/SentimentSansJP-Regular-COLRv0.woff2?v=d12ab3fa") format("woff2"); }
+</style>
+<link rel="stylesheet" href="page.css">
+<style>
+  body { font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.75; }
+  .sentiment { font-family: "Sentiment Sans JP", sans-serif; font-palette: light; }
+  @media (prefers-color-scheme: dark) { .sentiment { font-palette: dark; } }
+  .part > h2 { font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.25; letter-spacing: 0; }
+  .poster .lede { line-height: 1.75; }
+  textarea.sentiment { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.6; }
+  .controls fieldset { grid-template-columns: 5.6em minmax(0, 1fr); }
+  .lines { list-style: none; margin: 0; padding: 0; font-size: 24px; }
+  .lines li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .lines li:last-child { border-bottom: 0; }
+  .versus { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+  #engines + .body h3 { margin: 28px 0 12px; }
+  #engines + .body .caption { margin: 20px 0 0; }
+  /* One line each: a negation on the next line would not be seen. */
+  .versus p { font-size: min(20px, 1.4vw); white-space: nowrap; }
+  @media (max-width: 860px) {
+    .versus { grid-template-columns: minmax(0, 1fr); }
+    .versus b { display: none; }
+    .versus p { font-size: 20px; }
+    .versus p::before { display: inline-block; width: 6.5em; color: var(--muted); font: 12px system-ui, sans-serif; }
+    .versus .lexicon::before { content: "辞書"; }
+    .versus .neural::before { content: "ニューラル"; }
+    .versus .neural { border-top: 0; padding-top: 0; }
+  }
+  /* Chrome and Firefox get pictures of Safari. Safari is the one without COLRv1. */
+  .other { display: none; }
+  .other img { display: block; width: 100%; height: auto; }
+  @supports font-tech(color-COLRv1) {
+    .other { display: block; }
+    .part .safari { display: none; }
+    .try textarea.sentiment { flex: 0 0 auto; height: 6.6em; padding: 10px 14px; margin: 8px 0 0; border: 1px solid var(--edge); }
+  }
+  .try .other p { margin: 0; }
+  .caption { color: var(--muted); font-size: 14px; }
+  .try .shot { margin: 16px 0 4px; }
+  .why { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+  <header class="poster">
+    <h1><span>Sentiment</span> <span>Sans JP</span></h1>
+    <p class="lede"><strong>文字を描きながら感情分析をするフォント</strong>の日本語版です(試作)。うれしい言葉は緑、つらい言葉は赤になり、色が前後の文字へにじみます。色を決めているのはフォントだけで、JavaScript は使いません。</p>
+    <p class="links"><a class="button main" href="#start">使い方</a> <a class="button" href="./" lang="en">English</a> <a class="button" href="https://github.com/KazumaTakata/sentiment-sans">GitHub</a></p>
+    <p class="notice other">いまは <strong>Safari 専用</strong>です。Chrome・Edge・Firefox は漢字とひらがなを別々に組むので、「楽しくない」のような語をフォントが見つけられません。このページでは、Safari での見え方を画像で載せています。</p>
+  </header>
 
-      <h2>試す</h2>
-      <fieldset>
-        <label><input type="radio" name="engine" id="e-lexicon" checked /> 辞書</label>
-        <label><input type="radio" name="engine" id="e-neural" /> ニューラルネット</label>
+  <section class="try" aria-label="試す">
+    <div class="controls">
+      <fieldset aria-labelledby="l-text">
+        <span class="label" id="l-text">例文</span>
+        <div class="options">
+          <label><input type="radio" name="sample" value="speech" checked><span class="pill">結婚式のスピーチ</span></label>
+          <label><input type="radio" name="sample" value="final"><span class="pill">決勝戦</span></label>
+          <label><input type="radio" name="sample" value="hotel"><span class="pill">宿の口コミ</span></label>
+          <label><input type="radio" name="sample" value="letter"><span class="pill">手紙</span></label>
+        </div>
       </fieldset>
-      <textarea class="sentiment" spellcheck="false" aria-label="試す文">
-料理は美味しくて最高でしたが、店員さんの態度が残念でした。待ち時間に不満はありません。</textarea>
-      <p class="note">自由に書き換えられます。</p>
+    </div>
+    <div class="other shot"><p class="caption">Safari での見え方(画像)</p>
+      <picture id="picture"><source srcset="ja/speech-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/speech-light.png" alt=""></picture></div>
+    <p class="caption other">このブラウザでの見え方(書き換えられます)</p>
+    <textarea class="sentiment" spellcheck="false" aria-label="試す文">妹から恋人ができたと聞いたとき、正直に言うと不安でした。前の恋人は嘘つきで、妹は何度も泣いていました。だから今度も嫌いになるつもりでした。
 
-      <h2>否定は後ろから効く</h2>
-      <ul class="sentiment">
-        <li>楽しい。</li>
-        <li>楽しくない。</li>
-        <li>失敗した。</li>
-        <li>失敗しなかった。</li>
-        <li>魅力がまったく感じられない。</li>
-        <li>悪くない。</li>
-      </ul>
+失敗でした。彼は優しくて、誠実で、とても面白い人です。料理は下手で、歌はもっとひどい。それでも父が倒れた夜、嵐の中を迎えに来てくれました。文句は一度も言いませんでした。
 
-      <h2>熟語の一部には付けない</h2>
-      <ul class="sentiment">
-        <li>安全な道を選ぶ。</li>
-        <li>安全保障理事会が開かれる。</li>
-        <li>最高の一日。</li>
-        <li>最高裁の判決が出る。</li>
-      </ul>
+退屈な日も、つらい日もあるでしょう。それでも笑って、毎日を楽しんでください。二人とも、本当におめでとう。</textarea>
+    <p class="source">自由に書き換えられます。</p>
+    <div class="controls settings">
+      <fieldset aria-labelledby="l-engine">
+        <span class="label" id="l-engine">判定</span>
+        <div class="options">
+          <label><input type="radio" name="engine" id="e-lexicon" checked><span class="pill">辞書</span></label>
+          <label><input type="radio" name="engine" id="e-neural"><span class="pill">ニューラルネット</span></label>
+          <label><input type="radio" name="engine" id="e-plain"><span class="pill">オフ</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  </div>
 
-      <h2>辞書とニューラルネット</h2>
-      <div class="versus">
-        <h3>辞書 <code>"calt"</code></h3>
-        <h3>ニューラルネット <code>"ss01"</code></h3>
-        <p class="sentiment lexicon">思ったより楽しめた。</p>
-        <p class="sentiment neural">思ったより楽しめた。</p>
-        <p class="sentiment lexicon">期待していたほど面白くなかった。</p>
-        <p class="sentiment neural">期待していたほど面白くなかった。</p>
-        <p class="sentiment lexicon">高いけど買ってよかった。</p>
-        <p class="sentiment neural">高いけど買ってよかった。</p>
-        <p class="sentiment lexicon">やばい、このケーキおいしすぎる。</p>
-        <p class="sentiment neural">やばい、このケーキおいしすぎる。</p>
-        <p class="sentiment lexicon">心配していたが問題なかった。</p>
-        <p class="sentiment neural">心配していたが問題なかった。</p>
-        <p class="sentiment lexicon">便利だけど、操作が分かりにくい。</p>
-        <p class="sentiment neural">便利だけど、操作が分かりにくい。</p>
+  <section class="part" aria-labelledby="start">
+    <h2 id="start">使い方</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><h3>CSS に書く</h3>
+          <div class="code"><pre><code>@font-face {
+  font-family: "Sentiment Sans JP";
+  src: url("https://cdn.jsdelivr.net/gh/KazumaTakata/sentiment-sans@v0.1.0/build/SentimentSansJP-Regular.woff2") format("woff2") tech(color-COLRv1),
+       url("https://cdn.jsdelivr.net/gh/KazumaTakata/sentiment-sans@v0.1.0/build/SentimentSansJP-Regular-COLRv0.woff2") format("woff2"); /* Safari */
+}
+.sentiment-jp { font-family: "Sentiment Sans JP", sans-serif; }
+@media (prefers-color-scheme: dark) { .sentiment-jp { font-palette: dark; } }</code></pre><button type="button" class="button" hidden>コピー</button></div>
+          <p>約 1.1 MB です。ひらがな・カタカナ・常用漢字など、約 3,300 字が入っています。太さは Regular だけです。</p></li>
+        <li><h3>日本語の文にクラスを付ける</h3>
+          <div class="code"><pre><code>&lt;p class="sentiment-jp">料理は美味しくて、最高でした。&lt;/p></code></pre><button type="button" class="button" hidden>コピー</button></div></li>
+        <li><h3>判定を選ぶ</h3>
+          <p>何もしなければ辞書で判定します。ニューラルネットにするには <code>font-feature-settings: "calt" 0, "ss01" 1</code> を足します。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="negation">
+    <h2 id="negation">否定は、後ろから効く</h2>
+    <div class="body">
+      <ul class="lines sentiment safari" data-shot="negation"><li>楽しい。</li><li>楽しくない。</li><li>失敗した。</li><li>失敗しなかった。</li><li>魅力がまったく感じられない。</li><li>悪くない。</li></ul>
+      <picture class="other"><source srcset="ja/negation-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/negation-light.png" alt="楽しい。 楽しくない。 失敗した。 失敗しなかった。 魅力がまったく感じられない。 悪くない。" loading="lazy"></picture>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="compounds">
+    <h2 id="compounds">熟語の一部には、付けない</h2>
+    <div class="body">
+      <ul class="lines sentiment safari" data-shot="compounds"><li>安全な道を選ぶ。</li><li>安全保障理事会が開かれる。</li><li>最高の一日。</li><li>最高裁の判決が出る。</li></ul>
+      <picture class="other"><source srcset="ja/compounds-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/compounds-light.png" alt="安全な道を選ぶ。 安全保障理事会が開かれる。 最高の一日。 最高裁の判決が出る。" loading="lazy"></picture>
+    </div>
+  </section>
+
+  <section class="part" aria-labelledby="engines">
+    <h2 id="engines">辞書とニューラルネット</h2>
+    <div class="body">
+      <p>辞書は、載っている語だけに色を付けます。ニューラルネットは文を両方向に読むので、辞書にない言い方も前後から拾います。そのかわり、余分な色も増えます。</p>
+      <h3>ニューラルネットのほうが自然な文</h3>
+      <div class="versus safari" data-shot="versus-neural">
+        <b><code>"calt"</code> 辞書</b><b><code>"ss01"</code> ニューラルネット</b>
+        <p class="sentiment lexicon">内容が軽い。</p><p class="sentiment neural">内容が軽い。</p>
+        <p class="sentiment lexicon">スープがぬるい。</p><p class="sentiment neural">スープがぬるい。</p>
+        <p class="sentiment lexicon">アプリが頻繁に落ちる。</p><p class="sentiment neural">アプリが頻繁に落ちる。</p>
+        <p class="sentiment lexicon">景気は明るくないとの見方。</p><p class="sentiment neural">景気は明るくないとの見方。</p>
       </div>
-    </main>
-  </body>
+      <picture class="other"><source srcset="ja/versus-neural-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/versus-neural-light.png" alt="内容が軽い。 スープがぬるい。 アプリが頻繁に落ちる。 景気は明るくないとの見方。" loading="lazy"></picture>
+      <h3>辞書のほうが自然な文</h3>
+      <div class="versus safari" data-shot="versus-lexicon">
+        <b><code>"calt"</code> 辞書</b><b><code>"ss01"</code> ニューラルネット</b>
+        <p class="sentiment lexicon">嬉しくて眠れない。</p><p class="sentiment neural">嬉しくて眠れない。</p>
+        <p class="sentiment lexicon">コンビニが建つらしい。</p><p class="sentiment neural">コンビニが建つらしい。</p>
+      </div>
+      <picture class="other"><source srcset="ja/versus-lexicon-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/versus-lexicon-light.png" alt="嬉しくて眠れない。 コンビニが建つらしい。" loading="lazy"></picture>
+      <p class="caption">学習に使っていない文の、印を付けた 201 語で比べると、見落としは辞書 30 語・ニューラルネット 17 語、余分な色は 13 か所・27 か所でした。全体の正しさ(F1)は 0.87 と 0.85 で、ほぼ同じです。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>試作なので、間違いもあります。皮肉や長い文脈は読めません。色は見た目だけで、コピー・検索・読み上げには元の文字が使われます。</p>
+    <p><a href="https://fonts.google.com/noto/specimen/Noto+Sans+JP">Noto Sans JP</a>(SIL OFL 1.1)を改変しています。感情の辞書と学習用の文は Claude が書きました。</p>
+  </footer>
+</main>
+<script>
+  // Only for the sample texts and the copy buttons. The font does the rest.
+  const SAMPLES = {
+    "speech": "妹から恋人ができたと聞いたとき、正直に言うと不安でした。前の恋人は嘘つきで、妹は何度も泣いていました。だから今度も嫌いになるつもりでした。\n\n失敗でした。彼は優しくて、誠実で、とても面白い人です。料理は下手で、歌はもっとひどい。それでも父が倒れた夜、嵐の中を迎えに来てくれました。文句は一度も言いませんでした。\n\n退屈な日も、つらい日もあるでしょう。それでも笑って、毎日を楽しんでください。二人とも、本当におめでとう。",
+    "final": "前半は最悪だった。動きは遅く、ミスばかりで、観客は怒っていた。隣の弟は悲しそうにうつむいていた。\n\nそれでも諦めなかった。後半、美しいパスから見事なゴールが決まる。知らない人と抱き合い、笑いながら泣いた。もう誰も退屈していなかった。\n\n最後の一分、奇跡のようなシュート。完璧だった。勝った、本当に勝った。声が枯れるほど嬉しかった。",
+    "hotel": "ロビーは豪華でしたが、部屋は汚くて、シャワーは壊れていました。変な臭いもして、最悪の気分でした。\n\nところが、受付の佐藤さんの対応が素晴らしかった。すぐに謝って、眺めのいい部屋に替えてくれました。夕食は美味しく、朝食も最高。布団も悪くないです。\n\n建物は古くて、階段は怖い。でもスタッフは親切で、温泉は気持ちよかった。不満はありません。また行きたいです。",
+    "letter": "あの冬は怖かった。家は寒くて、寂しくて、台所で何度も泣きました。優しい言葉さえ嘘に聞こえて、そんな自分が嫌いでした。\n\n春になって、隣の人が温かいパンを届けてくれました。庭の花が美しく咲いて、久しぶりに笑いました。\n\n今でも苦しい日はあります。でも、もう孤独ではありません。一緒に過ごした毎日に感謝しています。あなたに会えて、本当に幸せでした。"
+  };
+  const editor = document.querySelector("textarea");
+  const picture = document.getElementById("picture");
+  function show(name) {
+    editor.value = SAMPLES[name];
+    picture.querySelector("source").srcset = `ja/${name}-dark.png`;
+    picture.querySelector("img").src = `ja/${name}-light.png`;
+    picture.querySelector("img").alt = SAMPLES[name];
+  }
+  for (const radio of document.querySelectorAll('input[name="sample"]')) radio.addEventListener("change", () => show(radio.value));
+  document.querySelector('input[name="sample"]').checked = true;
+  document.getElementById("e-lexicon").checked = true; // browsers may restore the last choice on reload
+  show("speech");
+
+  for (const block of document.querySelectorAll(".code")) {
+    const button = block.querySelector("button");
+    const text = block.querySelector("code");
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        button.textContent = "コピー済み";
+      } catch {
+        getSelection().selectAllChildren(text);
+        button.textContent = "Ctrl/⌘ C を押す";
+      }
+    });
+  }
+</script>
+</body>
 </html>

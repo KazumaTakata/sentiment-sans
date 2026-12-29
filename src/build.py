@@ -61,7 +61,7 @@ RATINGS = ROOT / "src/ratings.json"
 NEURAL = ROOT / "src/neural.json"
 PHRASES = ROOT / "src/phrases.tsv"
 OUT_DIR = ROOT / "build"
-DEMO = ROOT / "demo/index.html"
+DEMO = ROOT / "demo"
 
 FAMILY = "Sentiment Sans"
 # Each is built from vendor/geist/Geist-<weight>.ttf.
@@ -769,8 +769,10 @@ def stamp_demo() -> None:
         digest = hashlib.sha256((OUT_DIR / match[1]).read_bytes()).hexdigest()[:8]
         return f'url("../build/{match[1]}?v={digest}")'
 
-    html = DEMO.read_text(encoding="utf-8")
-    DEMO.write_text(re.sub(r'url\("\.\./build/([\w-]+\.woff2)(?:\?v=\w+)?"\)', stamped, html), encoding="utf-8")
+    for page in DEMO.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        html = re.sub(r'url\("\.\./build/([\w-]+\.woff2)(?:\?v=\w+)?"\)', stamped, html)
+        page.write_text(html, encoding="utf-8")
 
 
 def main() -> None:
