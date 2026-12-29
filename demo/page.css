@@ -119,10 +119,6 @@ body:has(#w700:checked) textarea.sentiment { font-weight: 700; }
 body:has(#e-neural:checked) .sentiment { font-feature-settings: "calt" 0, "ss01" 1; }
 body:has(#e-plain:checked) .sentiment { font-feature-settings: "calt" 0; }
 
-.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
-.rules div { background: var(--paper); padding: 18px 20px; }
-.rules .sample { white-space: nowrap; font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
-.rules .why { margin: 0; color: var(--muted); font: 14px/1.5 system-ui, sans-serif; }
 
 .source { color: var(--muted); font: 14px/1.5 system-ui, sans-serif; font-feature-settings: normal; }
 p.source { margin: 0 0 14px; padding-top: 10px; border-top: 1px solid var(--rule); }
