@@ -64,32 +64,35 @@
       <fieldset aria-labelledby="l-text">
         <span class="label" id="l-text">例文</span>
         <div class="options">
-          <label><input type="radio" name="sample" value="speech" checked><span class="pill">結婚式のスピーチ</span></label>
+          <label><input type="radio" name="sample" value="diner" checked><span class="pill">食堂の口コミ</span></label>
+          <label><input type="radio" name="sample" value="speech"><span class="pill">結婚式のスピーチ</span></label>
           <label><input type="radio" name="sample" value="final"><span class="pill">決勝戦</span></label>
           <label><input type="radio" name="sample" value="hotel"><span class="pill">宿の口コミ</span></label>
           <label><input type="radio" name="sample" value="letter"><span class="pill">手紙</span></label>
         </div>
       </fieldset>
-    </div>
-    <div class="other shot"><p class="caption">Safari(画像)</p>
-      <picture id="picture"><source srcset="ja/speech-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/speech-light.png" alt=""></picture></div>
-    <p class="caption other">このブラウザ</p>
-    <textarea class="sentiment" spellcheck="false" aria-label="試す文">妹から恋人ができたと聞いたとき、正直に言うと不安でした。前の恋人は嘘つきで、妹は何度も泣いていました。だから今度も嫌いになるつもりでした。
-
-失敗でした。彼は優しくて、誠実で、とても面白い人です。料理は下手で、歌はもっとひどい。それでも父が倒れた夜、嵐の中を迎えに来てくれました。文句は一度も言いませんでした。
-
-退屈な日も、つらい日もあるでしょう。それでも笑って、毎日を楽しんでください。二人とも、本当におめでとう。</textarea>
-    <p class="source">自由に書き換えられます。</p>
-    <div class="controls settings">
       <fieldset aria-labelledby="l-engine">
         <span class="label" id="l-engine">判定</span>
         <div class="options">
-          <label><input type="radio" name="engine" id="e-lexicon" checked><span class="pill">辞書</span></label>
-          <label><input type="radio" name="engine" id="e-neural"><span class="pill">ニューラルネット</span></label>
+          <label><input type="radio" name="engine" id="e-lexicon"><span class="pill">辞書</span></label>
+          <label><input type="radio" name="engine" id="e-neural" checked><span class="pill">ニューラルネット</span></label>
           <label><input type="radio" name="engine" id="e-plain"><span class="pill">オフ</span></label>
         </div>
       </fieldset>
     </div>
+    <div class="other shot"><p class="caption">Safari(画像)</p>
+      <picture id="picture"><source srcset="ja/diner-neural-dark.png" media="(prefers-color-scheme: dark)"><img src="ja/diner-neural-light.png" alt=""></picture></div>
+    <p class="caption other">このブラウザ</p>
+    <textarea class="sentiment" spellcheck="false" aria-label="試す文">スープがぬるい。
+値段のわりに内容が軽い。
+注文を忘れられた。
+予約アプリが頻繁に落ちる。
+文字が小さくて読めない。
+
+景気は明るくないとの見方。
+それでも道には迷わなかった。
+カレーは最高だった。</textarea>
+    <p class="source">自由に書き換えられます。</p>
   </section>
   </div>
 
@@ -162,6 +165,7 @@
 <script>
   // Only for the sample texts and the copy buttons. The font does the rest.
   const SAMPLES = {
+    "diner": "スープがぬるい。\n値段のわりに内容が軽い。\n注文を忘れられた。\n予約アプリが頻繁に落ちる。\n文字が小さくて読めない。\n\n景気は明るくないとの見方。\nそれでも道には迷わなかった。\nカレーは最高だった。",
     "speech": "妹から恋人ができたと聞いたとき、正直に言うと不安でした。前の恋人は嘘つきで、妹は何度も泣いていました。だから今度も嫌いになるつもりでした。\n\n失敗でした。彼は優しくて、誠実で、とても面白い人です。料理は下手で、歌はもっとひどい。それでも父が倒れた夜、嵐の中を迎えに来てくれました。文句は一度も言いませんでした。\n\n退屈な日も、つらい日もあるでしょう。それでも笑って、毎日を楽しんでください。二人とも、本当におめでとう。",
     "final": "前半は最悪だった。動きは遅く、ミスばかりで、観客は怒っていた。隣の弟は悲しそうにうつむいていた。\n\nそれでも諦めなかった。後半、美しいパスから見事なゴールが決まる。知らない人と抱き合い、笑いながら泣いた。もう誰も退屈していなかった。\n\n最後の一分、奇跡のようなシュート。完璧だった。勝った、本当に勝った。声が枯れるほど嬉しかった。",
     "hotel": "ロビーは豪華でしたが、部屋は汚くて、シャワーは壊れていました。変な臭いもして、最悪の気分でした。\n\nところが、受付の佐藤さんの対応が素晴らしかった。すぐに謝って、眺めのいい部屋に替えてくれました。夕食は美味しく、朝食も最高。布団も悪くないです。\n\n建物は古くて、階段は怖い。でもスタッフは親切で、温泉は気持ちよかった。不満はありません。また行きたいです。",
@@ -169,16 +173,22 @@
   };
   const editor = document.querySelector("textarea");
   const picture = document.getElementById("picture");
-  function show(name) {
-    editor.value = SAMPLES[name];
-    picture.querySelector("source").srcset = `ja/${name}-dark.png`;
-    picture.querySelector("img").src = `ja/${name}-light.png`;
-    picture.querySelector("img").alt = SAMPLES[name];
+  const chosen = (name) => document.querySelector(`input[name="${name}"]:checked`);
+  function showPicture() {
+    const file = `ja/${chosen("sample").value}-${chosen("engine").id.slice(2)}`;
+    picture.querySelector("source").srcset = `${file}-dark.png`;
+    picture.querySelector("img").src = `${file}-light.png`;
+    picture.querySelector("img").alt = SAMPLES[chosen("sample").value];
   }
-  for (const radio of document.querySelectorAll('input[name="sample"]')) radio.addEventListener("change", () => show(radio.value));
+  function showSample() {
+    editor.value = SAMPLES[chosen("sample").value];
+    showPicture();
+  }
+  for (const radio of document.querySelectorAll('input[name="sample"]')) radio.addEventListener("change", showSample);
+  for (const radio of document.querySelectorAll('input[name="engine"]')) radio.addEventListener("change", showPicture);
   document.querySelector('input[name="sample"]').checked = true;
-  document.getElementById("e-lexicon").checked = true; // browsers may restore the last choice on reload
-  show("speech");
+  document.getElementById("e-neural").checked = true; // browsers may restore the last choice on reload
+  showSample();
 
   for (const block of document.querySelectorAll(".code")) {
     const button = block.querySelector("button");

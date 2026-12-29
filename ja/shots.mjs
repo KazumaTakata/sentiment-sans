@@ -24,10 +24,17 @@ await Promise.all(
       copy.style.cssText = `white-space: pre-wrap; margin: 0; width: ${editor.clientWidth}px; font-size: 20px; line-height: 1.6`;
       editor.after(copy);
     });
-    for (const name of await tab.locator('input[name="sample"]').evaluateAll((all) => all.map((radio) => radio.value))) {
-      await tab.evaluate((name) => (document.getElementById("copy").textContent = SAMPLES[name]), name);
-      await tab.locator("#copy").screenshot({ path: `${out}${name}-${colorScheme}.png` });
-    }
+    for (const name of await tab.locator('input[name="sample"]').evaluateAll((all) => all.map((radio) => radio.value)))
+      for (const engine of ["lexicon", "neural", "plain"]) {
+        await tab.evaluate(
+          ([name, engine]) => {
+            document.getElementById(`e-${engine}`).checked = true;
+            document.getElementById("copy").textContent = SAMPLES[name];
+          },
+          [name, engine],
+        );
+        await tab.locator("#copy").screenshot({ path: `${out}${name}-${engine}-${colorScheme}.png` });
+      }
   }),
 );
 await browser.close();
