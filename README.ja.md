@@ -24,7 +24,7 @@
 - `lacks` や `too long` のような、辞書にない言い回しにも反応します。大文字・`!`・`very` でにじみが強くなるのは、辞書版と同じです。
 - 語ごとの正しさ(F1)は 0.76、辞書版は 0.70 です。学習に使っていない 120 文に、フォントを見ていない Claude 2 体が付けた印と比べました。Claude どうしの一致は 0.93 です。学習の材料と採点の両方に Claude が関わっています。
 
-## 使い方
+## はじめに(使い方)
 
 CDN から 1 行で読み込めます。
 
@@ -36,7 +36,7 @@ CDN から 1 行で読み込めます。
 
 自分のサイトに置くときは、[ダウンロード](https://github.com/KazumaTakata/sentiment-sans/releases/latest)した `sentiment-sans.css` と `.woff2` を同じフォルダに入れて読み込みます。ブラウザが読むのは、太さごとに約 500 KB の 1 ファイルです。クラスに `lexicon` を足すと辞書版になります。
 
-CSS を自分で書くときは、`@font-face` の `src` に `tech(color-COLRv1)` を付けて、COLRv0 版を Safari 用に並べてください(書き方は [README.md](README.md) の「Use it」)。
+CSS を自分で書くときは、`@font-face` の `src` に `tech(color-COLRv1)` を付けて、COLRv0 版を Safari 用に並べてください(書き方は [README.md](README.md) の「Getting started」)。
 
 - Chrome / Edge 98 以降・Firefox 107 以降: グラデーションで表示されます。
 - Safari: COLRv0 版で、色が 1 文字ずつ段階的に変わります。行ごとに文字を組むので、改行をまたいで色はにじみません。COLRv1 版を Safari に渡すと、色付きの文字が四角く塗りつぶされます。

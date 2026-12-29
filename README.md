@@ -16,7 +16,7 @@
 
 The word itself is always the plain colour. After it, the glow drops one level per letter; before it, it rises. Only its last letters mix with the text colour, so colours stay clean. Neighbouring letters meet at the same colour, so the glow reads as one gradient.
 
-## Use it
+## Getting started
 
 One line, from a CDN:
 
