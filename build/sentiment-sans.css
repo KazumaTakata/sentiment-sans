@@ -1,0 +1,51 @@
+/* Sentiment Sans: https://github.com/KazumaTakata/sentiment-sans
+   Fonts under the SIL Open Font License 1.1. Keep this file next to the .woff2 files.
+
+   <p class="sentiment-sans">I don't hate it. This is wonderful!</p>              the neural net
+   <p class="sentiment-sans lexicon">I don't hate it. This is wonderful!</p>      the lexicon */
+
+@font-face {
+  font-family: "Sentiment Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("SentimentSans-Regular.woff2") format("woff2") tech(color-COLRv1),
+       url("SentimentSans-Regular-COLRv0.woff2") format("woff2"); /* Safari */
+}
+@font-face {
+  font-family: "Sentiment Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("SentimentSans-Medium.woff2") format("woff2") tech(color-COLRv1),
+       url("SentimentSans-Medium-COLRv0.woff2") format("woff2"); /* Safari */
+}
+@font-face {
+  font-family: "Sentiment Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("SentimentSans-SemiBold.woff2") format("woff2") tech(color-COLRv1),
+       url("SentimentSans-SemiBold-COLRv0.woff2") format("woff2"); /* Safari */
+}
+@font-face {
+  font-family: "Sentiment Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("SentimentSans-Bold.woff2") format("woff2") tech(color-COLRv1),
+       url("SentimentSans-Bold-COLRv0.woff2") format("woff2"); /* Safari */
+}
+
+/* For dark backgrounds */
+@font-palette-values --sentiment-sans-dark {
+  font-family: "Sentiment Sans";
+  base-palette: 1;
+}
+
+.sentiment-sans {
+  font-family: "Sentiment Sans", system-ui, sans-serif;
+  font-feature-settings: "calt" 0, "ss01" 1;
+}
+.sentiment-sans.lexicon {
+  font-feature-settings: "calt" 1;
+}
+@media (prefers-color-scheme: dark) {
+  .sentiment-sans { font-palette: --sentiment-sans-dark; }
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+build/sentiment.fea
+build/*.zip
+# Sentences from review datasets, whose terms don't clearly allow passing them on
+src/annotated.json

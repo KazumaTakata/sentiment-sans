@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentiment Sans JP（試作）</title>
+    <style>
+      @font-face {
+        font-family: "Sentiment Sans JP";
+        src:
+          url("../build/SentimentSansJP-Regular.woff2") format("woff2") tech(color-COLRv1),
+          url("../build/SentimentSansJP-Regular-COLRv0.woff2") format("woff2");
+      }
+      :root {
+        color-scheme: light dark;
+        --text: light-dark(#1c1c1a, #ececea);
+        --muted: light-dark(#6b6b66, #9a9a95);
+        --line: light-dark(#e2e2dc, #34342f);
+        --page: light-dark(#fbfbf8, #131312);
+        --field: light-dark(#fff, #1b1b19);
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font: 16px/1.7 "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+      }
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+      .sentiment {
+        font-family: "Sentiment Sans JP", sans-serif;
+        font-palette: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        .sentiment {
+          font-palette: dark;
+        }
+      }
+      body:has(#e-neural:checked) .sentiment:not(.lexicon),
+      .sentiment.neural {
+        font-feature-settings:
+          "calt" 0,
+          "ss01" 1;
+      }
+      fieldset {
+        display: flex;
+        gap: 18px;
+        margin: 0 0 12px;
+        padding: 0;
+        border: 0;
+      }
+      .versus {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 28px;
+        font-size: 20px;
+      }
+      .versus p {
+        margin: 0;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .versus h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1.4;
+      }
+      h2 {
+        margin: 48px 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 190px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--field);
+        color: inherit;
+        font-size: 24px;
+        line-height: 1.7;
+        resize: vertical;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 22px;
+      }
+      li {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="sentiment">楽しい日も、残念な日も。</h1>
+      <p>日本語の文を、感情で色付けするフォントの試作です。色はフォントの中の規則だけで付き、JavaScript は使っていません。</p>
+
+      <h2>試す</h2>
+      <fieldset>
+        <label><input type="radio" name="engine" id="e-lexicon" checked /> 辞書</label>
+        <label><input type="radio" name="engine" id="e-neural" /> ニューラルネット</label>
+      </fieldset>
+      <textarea class="sentiment" spellcheck="false" aria-label="試す文">
+料理は美味しくて最高でしたが、店員さんの態度が残念でした。待ち時間に不満はありません。</textarea>
+      <p class="note">自由に書き換えられます。</p>
+
+      <h2>否定は後ろから効く</h2>
+      <ul class="sentiment">
+        <li>楽しい。</li>
+        <li>楽しくない。</li>
+        <li>失敗した。</li>
+        <li>失敗しなかった。</li>
+        <li>魅力がまったく感じられない。</li>
+        <li>悪くない。</li>
+      </ul>
+
+      <h2>熟語の一部には付けない</h2>
+      <ul class="sentiment">
+        <li>安全な道を選ぶ。</li>
+        <li>安全保障理事会が開かれる。</li>
+        <li>最高の一日。</li>
+        <li>最高裁の判決が出る。</li>
+      </ul>
+
+      <h2>辞書とニューラルネット</h2>
+      <div class="versus">
+        <h3>辞書 <code>"calt"</code></h3>
+        <h3>ニューラルネット <code>"ss01"</code></h3>
+        <p class="sentiment lexicon">思ったより楽しめた。</p>
+        <p class="sentiment neural">思ったより楽しめた。</p>
+        <p class="sentiment lexicon">期待していたほど面白くなかった。</p>
+        <p class="sentiment neural">期待していたほど面白くなかった。</p>
+        <p class="sentiment lexicon">高いけど買ってよかった。</p>
+        <p class="sentiment neural">高いけど買ってよかった。</p>
+        <p class="sentiment lexicon">やばい、このケーキおいしすぎる。</p>
+        <p class="sentiment neural">やばい、このケーキおいしすぎる。</p>
+        <p class="sentiment lexicon">心配していたが問題なかった。</p>
+        <p class="sentiment neural">心配していたが問題なかった。</p>
+        <p class="sentiment lexicon">便利だけど、操作が分かりにくい。</p>
+        <p class="sentiment neural">便利だけど、操作が分かりにくい。</p>
+      </div>
+    </main>
+  </body>
+</html>
