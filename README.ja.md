@@ -34,7 +34,7 @@
 
 - 皮肉や広い文脈は読めません。
 - Chrome と Safari では、行末の `not` が次の行に効きません。`not&nbsp;good` と書くと防げます。
-- 英語用です。[日本語版](https://kazumatakata.github.io/sentiment-sans/demo/ja.html)は試作で、Safari だけで動きます。
+- 英語用です。[日本語版](https://kazumatakata.github.io/sentiment-sans/demo/ja.html)は試作で、英語版より精度が落ち、Safari だけで動きます。
 
 ## ライセンス
 
